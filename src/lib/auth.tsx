@@ -1,38 +1,28 @@
 /**
- * Sign-in for an app that keeps its own users (Supabase and Neon have their
- * own). Signing in or out shows on every screen at once, and is kept between
- * visits.
+ * Sign-in for the demo accounts. Who is signed in is kept between visits, and
+ * shows on every screen at once.
  *
  *   // src/App.tsx: the sign-in page is open to everyone, the rest needs a user
- *   <Routes>
- *     <Route path="/login" element={<Login />} />
- *     <Route path="/*" element={<RequireSignIn><AppShell ...>...</AppShell></RequireSignIn>} />
- *   </Routes>
+ *   <Route path="/login" element={<Login />} />
+ *   <Route element={<RequireSignIn><Layout /></RequireSignIn>}>...</Route>
  *
- *   // the sign-in button on the Login page: on to where they were going
- *   const navigate = useNavigate();
- *   const location = useLocation();
- *   signIn({ name: "Alex Morgan", email: "alex@example.com", role: "admin" });
- *   navigate(location.state?.from ?? "/");
- *
- *   // anywhere: who is signed in (null when nobody is), and signing out
- *   const user = useUser();
- *   <Button onClick={signOut}>Sign out</Button>
+ *   signIn({ username: "alice", name: "Alice Morgan", role: "employee" });
+ *   const user = useUser();   // null when nobody is signed in
+ *   signOut();
  *
  * This decides what the screens show. It is not protection: anyone can change
- * what their own browser stores. When the app has a server, anything private
- * is checked there too.
+ * what their own browser stores.
  */
 import type { ReactNode } from "react";
 import { Navigate, useLocation } from "react-router-dom";
 
+import type { Role } from "@/lib/data";
 import { createStore } from "@/lib/store";
 
 export interface User {
+  username: string;
   name: string;
-  email?: string;
-  /** What this person may do, when the app has kinds of user. */
-  role?: string;
+  role: Role;
 }
 
 const session = createStore<User | null>("session", () => null);
