@@ -69,7 +69,9 @@ export function createStore<T>(name: string, startingData: () => T): Store<T> {
         value =
           parsed === undefined
             ? starting()
-            : expected !== null && shapeOf(parsed) !== expected
+            : expected !== null &&
+                shapeOf(parsed) !== null &&
+                shapeOf(parsed) !== expected
               ? starting()
               : parsed;
       } catch {

@@ -46,6 +46,18 @@ test("picking a date shows the booked slots for that date [R2.2]", async ({
   await expect(page.getByText("Design review")).toBeVisible();
 });
 
+test("with no rooms the dashboard shows an empty state [R2.3]", async ({
+  page,
+}) => {
+  await signInAs(page, "alice", "alice123");
+  await page.evaluate(() => localStorage.setItem("app:rooms", "[]"));
+  await page.reload();
+  await expect(page.getByText("No meeting rooms yet")).toBeVisible();
+  await expect(
+    page.getByText("Rooms added by an admin will appear here."),
+  ).toBeVisible();
+});
+
 test("an inactive room shows its status as Inactive [R2.4]", async ({ page }) => {
   await signInAs(page, "alice", "alice123");
   await expect(page.getByText("Willow", { exact: true })).toBeVisible();

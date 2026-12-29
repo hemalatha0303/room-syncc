@@ -2,12 +2,17 @@ import { Outlet } from "react-router-dom";
 
 import { AppShell, type NavItem } from "@/components/layout/AppShell";
 import { Button } from "@/components/ui/button";
-import { LayoutDashboard, LogOut } from "@/lib/icons";
+import { Calendar, LayoutDashboard, LogOut } from "@/lib/icons";
+import { CalendarCheck, Settings } from "lucide-react";
 import { signOut, useUser } from "@/lib/auth";
 
 const nav: NavItem[] = [
   { label: "Dashboard", href: "/", icon: LayoutDashboard },
+  { label: "Book a room", href: "/book", icon: Calendar },
+  { label: "My bookings", href: "/bookings", icon: CalendarCheck },
 ];
+
+const adminNav: NavItem = { label: "Admin", href: "/admin", icon: Settings };
 
 const logo = (
   <svg
@@ -31,7 +36,7 @@ export default function Layout() {
       layout="topbar"
       appName="RoomSyncc"
       logo={logo}
-      nav={nav}
+      nav={user?.role === "admin" ? [...nav, adminNav] : nav}
       topBar={
         <div className="flex items-center gap-3">
           <span className="text-sm font-medium text-[#0e0e2c]">{user?.name}</span>
